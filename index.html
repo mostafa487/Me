@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#CC0000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="روسية">
+<meta name="description" content="تعلم اللغة الروسية من الصفر">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>تعلم الروسية | Русский язык</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #CC0000;
+    --gold: #D4AF37;
+    --dark: #0D0D0D;
+    --dark2: #1A1A1A;
+    --dark3: #242424;
+    --light: #F5F0E8;
+    --muted: #888;
+    --green: #2ECC71;
+    --blue: #3498DB;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--light);
+    font-family: 'Cairo', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background */
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background: radial-gradient(ellipse at 20% 20%, rgba(204,0,0,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(212,175,55,0.05) 0%, transparent 50%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  #app { position:relative; z-index:1; }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #1a0000 0%, #0D0D0D 50%, #1a1500 100%);
+    border-bottom: 2px solid var(--red);
+    padding: 0;
+    position: sticky; top:0; z-index:100;
+    box-shadow: 0 4px 30px rgba(204,0,0,0.3);
+  }
+
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px; gap: 16px;
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .logo-flag {
+    display: flex; flex-direction: column; width: 40px; height: 26px; border-radius: 4px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .flag-stripe { flex: 1; }
+  .flag-white { background: #fff; }
+  .flag-blue { background: #003DA5; }
+  .flag-red { background: #CC0000; }
+
+  .logo-text h1 {
+    font-size: 1.3rem; font-weight: 900; color: var(--light);
+    letter-spacing: 1px;
+  }
+  .logo-text span {
+    font-size: 0.75rem; color: var(--gold); font-family: 'Amiri', serif;
+  }
+
+  nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav button {
+    background: transparent; border: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted); padding: 8px 16px; border-radius: 8px;
+    font-family: 'Cairo', sans-serif; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  nav button:hover { border-color: var(--gold); color: var(--gold); }
+  nav button.active {
+    background: var(--red); border-color: var(--red);
+    color: white; box-shadow: 0 2px 12px rgba(204,0,0,0.4);
+  }
+
+  .progress-bar-header {
+    height: 3px; background: var(--dark3);
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--red), var(--gold));
+    transition: width 0.5s ease;
+  }
+
+  /* MAIN CONTENT */
+  main { padding: 24px; max-width: 960px; margin: 0 auto; }
+
+  .section { display: none; animation: fadeIn 0.4s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: translateY(0); } }
+
+  /* HERO */
+  .hero {
+    text-align: center; padding: 40px 20px;
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(204,0,0,0.05), rgba(212,175,55,0.03));
+    margin-bottom: 32px;
+  }
+  .hero .cyrillic-bg {
+    font-size: 5rem; opacity: 0.06; position: absolute;
+    font-family: 'Amiri', serif;
+  }
+  .hero h2 {
+    font-size: 2.2rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--light), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .hero p { color: var(--muted); font-size: 1rem; margin-bottom: 24px; }
+  .hero .stats { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-size: 1.8rem; font-weight: 900; color: var(--gold); }
+  .stat-label { font-size: 0.75rem; color: var(--muted); }
+
+  /* GRID CARDS */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 32px; }
+
+  .card {
+    background: var(--dark2); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px; padding: 20px; cursor: pointer;
+    transition: all 0.25s; position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(212,175,55,0.03));
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+  .card:hover::before { opacity: 1; }
+
+  .card-icon { font-size: 2rem; margin-bottom: 12px; }
+  .card-title { font-size: 1rem; font-weight: 700; color: var(--light); margin-bottom: 4px; }
+  .card-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
+  .card-progress { height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; }
+  .card-progress-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--red), var(--gold)); }
+  .card-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--red); color: white;
+    font-size: 0.65rem; font-weight: 700;
+    padding: 2px 8px; border-radius: 20px;
+  }
+
+  /* ALPHABET SECTION */
+  .alphabet-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 10px;
+    margin-bottom: 24px;
+  }
+  .letter-card {
+    background: var(--dark2); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 14px 8px; text-align: center;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .letter-card:hover, .letter-card.selected {
+    border-color: var(--gold); background: rgba(212,175,55,0.1);
+  }
+  .letter-cyrillic { font-size: 1.8rem; font-weight: 700; color: var(--gold); font-family: 'Amiri', serif; }
+  .letter-latin { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+  .letter-arabic { font-size: 0.7rem; color: var(--light); margin-top: 2px; }
+
+  /* LESSON PANEL */
+  .lesson-panel {
+    background: var(--dark2); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 24px; margin-bottom: 24px;
+  }
+  .lesson-panel h3 { font-size: 1.2rem; font-weight: 700; color: var(--gold); margin-bottom: 16px; }
+
+  .word-list { display: flex; flex-direction: column; gap: 12px; }
+  .word-item {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--dark3); border-radius: 10px; padding: 14px 16px;
+    border: 1px solid transparent; transition: all 0.2s; cursor: pointer;
+    gap: 12px;
+  }
+  .word-item:hover { border-color: rgba(212,175,55,0.3); }
+  .word-russian { font-size: 1.1rem; font-weight: 700; color: var(--light); font-family: 'Amiri', serif; min-width: 120px; }
+  .word-transliteration { font-size: 0.85rem; color: var(--blue); }
+  .word-arabic { font-size: 0.95rem; color: var(--gold); }
+  .word-audio { background: rgba(204,0,0,0.2); border: 1px solid rgba(204,0,0,0.4); border-radius: 6px; padding: 6px 12px; color: var(--red); font-size: 0.75rem; cursor: pointer; transition: all 0.2s; }
+  .word-audio:hover { background: var(--red); color: white; }
+
+  /* QUIZ */
+  .quiz-container { max-width: 600px; margin: 0 auto; }
+  .quiz-question {
+    background: var(--dark2); border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 16px; padding: 32px; text-align: center; margin-bottom: 24px;
+  }
+  .quiz-question .q-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; letter-spacing: 2px; text-transform: uppercase; }
+  .quiz-question .q-word { font-size: 3rem; font-weight: 900; color: var(--gold); font-family: 'Amiri', serif; }
+  .quiz-question .q-hint { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+
+  .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+  .quiz-option {
+    background: var(--dark2); border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 16px; text-align: center;
+    cursor: pointer; transition: all 0.2s; font-family: 'Cairo', sans-serif;
+    font-size: 1rem; color: var(--light);
+  }
+  .quiz-option:hover { border-color: var(--gold); background: rgba(212,175,55,0.1); }
+  .quiz-option.correct { border-color: var(--green); background: rgba(46,204,113,0.15); color: var(--green); }
+  .quiz-option.wrong { border-color: var(--red); background: rgba(204,0,0,0.15); color: #ff6b6b; }
+
+  .quiz-stats { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+  .quiz-stat { background: var(--dark2); border-radius: 10px; padding: 12px 20px; text-align: center; }
+  .quiz-stat-num { font-size: 1.5rem; font-weight: 900; }
+  .quiz-stat-label { font-size: 0.75rem; color: var(--muted); }
+
+  /* PHRASES */
+  .phrase-category { margin-bottom: 24px; }
+  .cat-title {
+    font-size: 1rem; font-weight: 700; color: var(--gold);
+    border-right: 3px solid var(--red); padding-right: 12px;
+    margin-bottom: 12px;
+  }
+  .phrase-item {
+    background: var(--dark2); border-radius: 10px; padding: 14px 16px;
+    margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.05);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    transition: all 0.2s; cursor: pointer;
+  }
+  .phrase-item:hover { border-color: rgba(212,175,55,0.3); }
+  .phrase-text { }
+  .phrase-russian { font-size: 1rem; font-weight: 600; color: var(--light); font-family: 'Amiri', serif; }
+  .phrase-transliteration { font-size: 0.8rem; color: var(--blue); margin-top: 2px; }
+  .phrase-meaning { font-size: 0.9rem; color: var(--gold); text-align: left; }
+
+  /* NUMBERS */
+  .numbers-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px;
+  }
+  .number-card {
+    background: var(--dark2); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px; padding: 14px; text-align: center;
+    transition: all 0.2s; cursor: pointer;
+  }
+  .number-card:hover { border-color: var(--gold); }
+  .num-arabic { font-size: 1.4rem; font-weight: 900; color: var(--red); }
+  .num-russian { font-size: 0.9rem; color: var(--light); font-family: 'Amiri', serif; margin: 4px 0; }
+  .num-transliteration { font-size: 0.7rem; color: var(--muted); }
+
+  /* GRAMMAR */
+  .grammar-table {
+    width: 100%; border-collapse: collapse; margin-bottom: 20px;
+    border-radius: 10px; overflow: hidden;
+  }
+  .grammar-table th {
+    background: rgba(204,0,0,0.3); color: var(--light);
+    padding: 12px 16px; text-align: right; font-size: 0.85rem;
+  }
+  .grammar-table td {
+    background: var(--dark2); padding: 12px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.9rem;
+  }
+  .grammar-table tr:hover td { background: var(--dark3); }
+  .grammar-table .ru { font-family: 'Amiri', serif; color: var(--gold); }
+
+  .tip-box {
+    background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 10px; padding: 16px; margin-bottom: 16px;
+  }
+  .tip-box h4 { color: var(--gold); margin-bottom: 6px; font-size: 0.9rem; }
+  .tip-box p { color: var(--light); font-size: 0.85rem; line-height: 1.7; }
+
+  /* BUTTON */
+  .btn {
+    background: var(--red); color: white; border: none;
+    padding: 12px 28px; border-radius: 10px; font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    transition: all 0.2s; box-shadow: 0 4px 15px rgba(204,0,0,0.3);
+  }
+  .btn:hover { background: #aa0000; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold);
+    box-shadow: none;
+  }
+  .btn-ghost:hover { background: rgba(212,175,55,0.1); }
+
+  .section-title {
+    font-size: 1.5rem; font-weight: 900; color: var(--light);
+    margin-bottom: 6px;
+  }
+  .section-sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 24px; }
+
+  .badge-new { background: var(--red); color: white; font-size: 0.6rem; padding: 2px 6px; border-radius: 10px; margin-right: 6px; vertical-align: middle; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .header-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+    nav { gap: 6px; }
+    nav button { padding: 6px 12px; font-size: 0.78rem; }
+    .quiz-options { grid-template-columns: 1fr; }
+    .hero h2 { font-size: 1.6rem; }
+    main { padding: 16px; }
+  }
+
+  #installBanner {
+    display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
+    background: linear-gradient(135deg, #1a0000, #1a1500);
+    border-top: 2px solid var(--gold);
+    padding: 16px 20px; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  #installBanner .banner-text { flex: 1; }
+  #installBanner .banner-title { font-weight: 700; color: var(--light); font-size: 0.95rem; }
+  #installBanner .banner-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  #installBanner .banner-btn {
+    background: var(--gold); color: #000; border: none;
+    padding: 10px 22px; border-radius: 8px; font-family: "Cairo", sans-serif;
+    font-size: 0.85rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  #installBanner .banner-close {
+    background: transparent; border: none; color: var(--muted);
+    font-size: 1.2rem; cursor: pointer; padding: 4px 8px;
+  }
+  body { padding-bottom: 0; }
+  @media (display-mode: standalone) { #installBanner { display: none !important; } }
+
+</style>
+</head>
+<body>
+<div id="app">
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-flag">
+        <div class="flag-stripe flag-white"></div>
+        <div class="flag-stripe flag-blue"></div>
+        <div class="flag-stripe flag-red"></div>
+      </div>
+      <div class="logo-text">
+        <h1>تعلّم الروسية</h1>
+        <span>Учим русский язык</span>
+      </div>
+    </div>
+    <nav>
+      <button class="active" onclick="showSection('home')">🏠 الرئيسية</button>
+      <button onclick="showSection('alphabet')">🔤 الأبجدية</button>
+      <button onclick="showSection('vocabulary')">📚 المفردات</button>
+      <button onclick="showSection('phrases')">💬 العبارات</button>
+      <button onclick="showSection('numbers')">🔢 الأرقام</button>
+      <button onclick="showSection('grammar')">📖 القواعد</button>
+      <button onclick="showSection('quiz')">🎯 اختبار</button>
+    </nav>
+  </div>
+  <div class="progress-bar-header">
+    <div class="progress-fill" id="mainProgress" style="width:12%"></div>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<div class="section active" id="home">
+  <div class="hero">
+    <h2>مرحباً بك في رحلة تعلم اللغة الروسية</h2>
+    <p>من الأبجدية إلى المحادثة — خطوة بخطوة</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">33</div><div class="stat-label">حرف روسي</div></div>
+      <div class="stat"><div class="stat-num">200+</div><div class="stat-label">مفردة أساسية</div></div>
+      <div class="stat"><div class="stat-num">8</div><div class="stat-label">وحدات تعليمية</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-label">اختبارات</div></div>
+    </div>
+  </div>
+
+  <div class="section-title">ابدأ رحلتك</div>
+  <div class="section-sub">اختر مستوى مناسباً لك</div>
+
+  <div class="grid">
+    <div class="card" onclick="showSection('alphabet')">
+      <div class="card-badge">مبتدئ</div>
+      <div class="card-icon">🔤</div>
+      <div class="card-title">الأبجدية الروسية (السيريلية)</div>
+      <div class="card-sub">تعلم الـ 33 حرفاً مع النطق الصحيح</div>
+      <div class="card-progress"><div class="card-progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="card" onclick="showSection('vocabulary')">
+      <div class="card-badge">أساسي</div>
+      <div class="card-icon">📚</div>
+      <div class="card-title">المفردات الأساسية</div>
+      <div class="card-sub">أهم 200 كلمة في اللغة الروسية مع الترجمة</div>
+      <div class="card-progress"><div class="card-progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="card" onclick="showSection('phrases')">
+      <div class="card-icon">💬</div>
+      <div class="card-title">عبارات يومية</div>
+      <div class="card-sub">محادثات حقيقية للحياة اليومية</div>
+      <div class="card-progress"><div class="card-progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="card" onclick="showSection('numbers')">
+      <div class="card-icon">🔢</div>
+      <div class="card-title">الأرقام والأعداد</div>
+      <div class="card-sub">من الصفر إلى المليار</div>
+      <div class="card-progress"><div class="card-progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="card" onclick="showSection('grammar')">
+      <div class="card-icon">📖</div>
+      <div class="card-title">قواعد اللغة</div>
+      <div class="card-sub">النحو الأساسي والحالات الإعرابية الستة</div>
+      <div class="card-progress"><div class="card-progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="card" onclick="showSection('quiz')">
+      <div class="card-icon">🎯</div>
+      <div class="card-title">اختبر نفسك</div>
+      <div class="card-sub">اختبارات متعددة لتقييم مستواك</div>
+      <div class="card-progress"><div class="card-progress-fill" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="lesson-panel">
+    <h3>💡 نصائح لتعلم الروسية بسرعة</h3>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="tip-box">
+        <h4>1. ابدأ بالأبجدية</h4>
+        <p>الأبجدية السيريلية ليست صعبة كما تبدو — يمكنك تعلمها في أسبوع واحد. كثير من الحروف تشبه العربية أو اللاتينية في صوتها.</p>
+      </div>
+      <div class="tip-box">
+        <h4>2. تعلم الكلمات الدولية</h4>
+        <p>هناك مئات الكلمات الدولية في الروسية مثل: телефон (هاتف)، компьютер (كمبيوتر)، ресторан (مطعم). استفد منها!</p>
+      </div>
+      <div class="tip-box">
+        <h4>3. استمع كثيراً</h4>
+        <p>الروسية لغة موسيقية — الاستماع للأغاني والأفلام الروسية يساعد كثيراً في تطوير النطق والفهم.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ALPHABET -->
+<div class="section" id="alphabet">
+  <div class="section-title">🔤 الأبجدية الروسية (السيريلية)</div>
+  <div class="section-sub">33 حرفاً — 10 حروف علة، 21 حرف ساكن، وحرفان صامتان</div>
+
+  <div class="tip-box">
+    <h4>كيف تقرأ؟</h4>
+    <p>الحروف الروسية تُقرأ كما تُكتب تقريباً. اضغط على أي حرف لسماع نطقه وأمثلة عليه.</p>
+  </div>
+
+  <div class="alphabet-grid" id="alphabetGrid"></div>
+
+  <div class="lesson-panel" id="letterDetail" style="display:none;">
+    <h3 id="letterTitle">اختر حرفاً</h3>
+    <div id="letterContent"></div>
+  </div>
+</div>
+
+<!-- VOCABULARY -->
+<div class="section" id="vocabulary">
+  <div class="section-title">📚 المفردات الأساسية</div>
+  <div class="section-sub">أهم الكلمات مرتبة حسب الموضوع</div>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;" id="vocabTabs"></div>
+  <div class="word-list" id="wordList"></div>
+</div>
+
+<!-- PHRASES -->
+<div class="section" id="phrases">
+  <div class="section-title">💬 العبارات اليومية</div>
+  <div class="section-sub">جمل كاملة للتواصل الفوري</div>
+  <div id="phrasesContent"></div>
+</div>
+
+<!-- NUMBERS -->
+<div class="section" id="numbers">
+  <div class="section-title">🔢 الأرقام الروسية</div>
+  <div class="section-sub">من الصفر إلى المليار</div>
+  <div class="numbers-grid" id="numbersGrid"></div>
+
+  <div class="lesson-panel" style="margin-top:24px;">
+    <h3>قواعد الأرقام المهمة</h3>
+    <div class="tip-box">
+      <h4>1 — واحد</h4>
+      <p>один (ادين) للمذكر، одна (ادنا) للمؤنث</p>
+    </div>
+    <div class="tip-box">
+      <h4>2–4 — اثنان إلى أربعة</h4>
+      <p>تستخدم مع الاسم في صيغة الجمع المفرد (الجمع الثنائي)</p>
+    </div>
+    <div class="tip-box">
+      <h4>5 وما فوق</h4>
+      <p>تستخدم مع الاسم في صيغة الجمع الكامل (حالة الإضافة)</p>
+    </div>
+  </div>
+</div>
+
+<!-- GRAMMAR -->
+<div class="section" id="grammar">
+  <div class="section-title">📖 قواعد اللغة الروسية</div>
+  <div class="section-sub">أساسيات النحو لبناء جمل صحيحة</div>
+
+  <div class="lesson-panel">
+    <h3>الضمائر الشخصية</h3>
+    <table class="grammar-table">
+      <tr><th>العربية</th><th>الروسية</th><th>النطق</th></tr>
+      <tr><td>أنا</td><td class="ru">я</td><td>يا</td></tr>
+      <tr><td>أنتَ/أنتِ</td><td class="ru">ты</td><td>تي</td></tr>
+      <tr><td>هو</td><td class="ru">он</td><td>أون</td></tr>
+      <tr><td>هي</td><td class="ru">она</td><td>أنا</td></tr>
+      <tr><td>نحن</td><td class="ru">мы</td><td>مي</td></tr>
+      <tr><td>أنتم</td><td class="ru">вы</td><td>في</td></tr>
+      <tr><td>هم/هن</td><td class="ru">они</td><td>أني</td></tr>
+    </table>
+  </div>
+
+  <div class="lesson-panel">
+    <h3>فعل "كون" — быть (بيت)</h3>
+    <div class="tip-box">
+      <h4>ملاحظة مهمة</h4>
+      <p>في الجمل الحاضرة البسيطة، لا يُستخدم فعل الكون في الروسية. مثال: "أنا طالب" = я студент (يا ستودنت) بدون فعل.</p>
+    </div>
+    <table class="grammar-table">
+      <tr><th>الجملة العربية</th><th>الروسية</th></tr>
+      <tr><td>أنا طالب</td><td class="ru">Я студент</td></tr>
+      <tr><td>هذا كتاب</td><td class="ru">Это книга</td></tr>
+      <tr><td>هي جميلة</td><td class="ru">Она красивая</td></tr>
+    </table>
+  </div>
+
+  <div class="lesson-panel">
+    <h3>الأجناس في الروسية</h3>
+    <div class="tip-box">
+      <h4>3 أجناس: مذكر، مؤنث، محايد</h4>
+      <p>
+        <strong style="color:var(--blue)">مذكر</strong>: ينتهي بحرف ساكن — стол (طاولة)<br>
+        <strong style="color:var(--red)">مؤنث</strong>: ينتهي بـ а/я — книга (كتاب)، земля (أرض)<br>
+        <strong style="color:var(--green)">محايد</strong>: ينتهي بـ о/е — окно (نافذة)، море (بحر)
+      </p>
+    </div>
+  </div>
+
+  <div class="lesson-panel">
+    <h3>الحالات الإعرابية الستة</h3>
+    <table class="grammar-table">
+      <tr><th>الحالة</th><th>الاستخدام</th><th>مثال</th></tr>
+      <tr><td>الاسمية (Именительный)</td><td>الفاعل</td><td class="ru">студент</td></tr>
+      <tr><td>المضاف إليه (Родительный)</td><td>الملكية، النفي</td><td class="ru">студента</td></tr>
+      <tr><td>المفعول به الغير مباشر (Дательный)</td><td>لـ / إلى</td><td class="ru">студенту</td></tr>
+      <tr><td>المفعول به (Винительный)</td><td>الفعل ومفعوله</td><td class="ru">студента</td></tr>
+      <tr><td>الأداتية (Творительный)</td><td>بواسطة / مع</td><td class="ru">студентом</td></tr>
+      <tr><td>المحلية (Предложный)</td><td>في / عن</td><td class="ru">студенте</td></tr>
+    </table>
+  </div>
+
+  <div class="lesson-panel">
+    <h3>أفعال أساسية مهمة</h3>
+    <table class="grammar-table">
+      <tr><th>الفعل (مصدر)</th><th>النطق</th><th>المعنى</th></tr>
+      <tr><td class="ru">быть</td><td>بيت</td><td>كان / يكون</td></tr>
+      <tr><td class="ru">говорить</td><td>غافاريت</td><td>يتكلم</td></tr>
+      <tr><td class="ru">понимать</td><td>بانيمات</td><td>يفهم</td></tr>
+      <tr><td class="ru">хотеть</td><td>خاتيت</td><td>يريد</td></tr>
+      <tr><td class="ru">есть / пить</td><td>يست / بيت</td><td>يأكل / يشرب</td></tr>
+      <tr><td class="ru">идти / ехать</td><td>إيدتي / يخات</td><td>يمشي / يركب</td></tr>
+      <tr><td class="ru">знать</td><td>زنات</td><td>يعرف</td></tr>
+      <tr><td class="ru">любить</td><td>ليوبيت</td><td>يحب</td></tr>
+      <tr><td class="ru">работать</td><td>رابوتات</td><td>يعمل</td></tr>
+      <tr><td class="ru">жить</td><td>جيت</td><td>يعيش</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="section" id="quiz">
+  <div class="section-title">🎯 اختبر نفسك</div>
+  <div class="section-sub">ترجم الكلمة الروسية إلى العربية</div>
+
+  <div class="quiz-container">
+    <div class="quiz-stats">
+      <div class="quiz-stat">
+        <div class="quiz-stat-num" id="scoreNum" style="color:var(--green)">0</div>
+        <div class="quiz-stat-label">صحيح</div>
+      </div>
+      <div class="quiz-stat">
+        <div class="quiz-stat-num" id="wrongNum" style="color:var(--red)">0</div>
+        <div class="quiz-stat-label">خطأ</div>
+      </div>
+      <div class="quiz-stat">
+        <div class="quiz-stat-num" id="totalNum" style="color:var(--gold)">0</div>
+        <div class="quiz-stat-label">مجموع</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="q-label">ترجم هذه الكلمة</div>
+      <div class="q-word" id="quizWord">—</div>
+      <div class="q-hint" id="quizHint"></div>
+    </div>
+
+    <div class="quiz-options" id="quizOptions"></div>
+
+    <div style="text-align:center;gap:12px;display:flex;justify-content:center;flex-wrap:wrap;">
+      <button class="btn" onclick="nextQuestion()">سؤال جديد ▶</button>
+      <button class="btn btn-ghost" onclick="resetQuiz()">إعادة البداية ↺</button>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+// ========== DATA ==========
+
+const alphabet = [
+  {c:'А',l:'A',ar:'أ',ex:'Арбуз (أربوز) - بطيخ'},
+  {c:'Б',l:'B',ar:'ب',ex:'Банан (بانان) - موزة'},
+  {c:'В',l:'V',ar:'ف/و',ex:'Вода (فودا) - ماء'},
+  {c:'Г',l:'G',ar:'غ/ج',ex:'Город (غورود) - مدينة'},
+  {c:'Д',l:'D',ar:'د',ex:'Дом (دوم) - بيت'},
+  {c:'Е',l:'YE',ar:'يه',ex:'Есть (يست) - يأكل'},
+  {c:'Ё',l:'YO',ar:'يو',ex:'Ёж (يوج) - قنفذ'},
+  {c:'Ж',l:'ZH',ar:'ج',ex:'Жизнь (جيزن) - حياة'},
+  {c:'З',l:'Z',ar:'ز',ex:'Земля (زيمليا) - أرض'},
+  {c:'И',l:'I',ar:'إي',ex:'Имя (إيميا) - اسم'},
+  {c:'Й',l:'Y',ar:'ي',ex:'Йога (يوغا) - يوغا'},
+  {c:'К',l:'K',ar:'ك',ex:'Кот (كوت) - قطة'},
+  {c:'Л',l:'L',ar:'ل',ex:'Луна (لونا) - قمر'},
+  {c:'М',l:'M',ar:'م',ex:'Мама (ماما) - أم'},
+  {c:'Н',l:'N',ar:'ن',ex:'Нос (نوس) - أنف'},
+  {c:'О',l:'O',ar:'أو',ex:'Окно (أكنو) - نافذة'},
+  {c:'П',l:'P',ar:'ب/ف',ex:'Папа (بابا) - أب'},
+  {c:'Р',l:'R',ar:'ر',ex:'Рука (روكا) - يد'},
+  {c:'С',l:'S',ar:'س',ex:'Сон (سون) - نوم'},
+  {c:'Т',l:'T',ar:'ت',ex:'Тигр (تيغر) - نمر'},
+  {c:'У',l:'U',ar:'أو/و',ex:'Утро (أوترا) - صباح'},
+  {c:'Ф',l:'F',ar:'ف',ex:'Фото (فوتو) - صورة'},
+  {c:'Х',l:'KH',ar:'خ',ex:'Хлеب (خليب) - خبز'},
+  {c:'Ц',l:'TS',ar:'تس',ex:'Цветок (تسفيتوك) - زهرة'},
+  {c:'Ч',l:'CH',ar:'تش',ex:'Час (تشاس) - ساعة'},
+  {c:'Ш',l:'SH',ar:'ش',ex:'Школа (شكولا) - مدرسة'},
+  {c:'Щ',l:'SCH',ar:'شي',ex:'Щи (شي) - شوربة'},
+  {c:'Ъ',l:'ʺ',ar:'صلب',ex:'Твёрдый знак — علامة تصليب'},
+  {c:'Ы',l:'Y',ar:'إي صلب',ex:'صوت خاص بالروسية'},
+  {c:'Ь',l:'ʹ',ar:'لين',ex:'Мягкий знак — علامة تليين'},
+  {c:'Э',l:'E',ar:'إي',ex:'Это (إيتا) - هذا/هذه'},
+  {c:'Ю',l:'YU',ar:'يو',ex:'Юг (يوغ) - جنوب'},
+  {c:'Я',l:'YA',ar:'يا',ex:'Яблоко (يابلاكا) - تفاحة'},
+];
+
+const vocabulary = {
+  'تحيات': [
+    {r:'Привет',t:'بريفيت',a:'مرحبا (غير رسمي)'},
+    {r:'Здравствуйте',t:'زدراستفيتيه',a:'مرحباً (رسمي)'},
+    {r:'Пока',t:'باكا',a:'وداعاً (غير رسمي)'},
+    {r:'До свидания',t:'دا سفيدانيا',a:'إلى اللقاء'},
+    {r:'Спасибо',t:'سباسيبا',a:'شكراً'},
+    {r:'Пожалуйста',t:'باجالوستا',a:'من فضلك / عفواً'},
+    {r:'Извините',t:'إيزفينيتيه',a:'عذراً / آسف'},
+    {r:'Да / Нет',t:'دا / نيت',a:'نعم / لا'},
+  ],
+  'الأسرة': [
+    {r:'Мама',t:'ماما',a:'أم'},
+    {r:'Папа',t:'بابا',a:'أب'},
+    {r:'Сын',t:'سين',a:'ابن'},
+    {r:'Дочь',t:'دوتش',a:'ابنة'},
+    {r:'Брат',t:'برات',a:'أخ'},
+    {r:'Сестра',t:'سيسترا',a:'أخت'},
+    {r:'Бабушка',t:'بابوشكا',a:'جدة'},
+    {r:'Дедушка',t:'ديدوشكا',a:'جد'},
+  ],
+  'الطعام': [
+    {r:'Хлеб',t:'خليب',a:'خبز'},
+    {r:'Вода',t:'فودا',a:'ماء'},
+    {r:'Чай',t:'تشاي',a:'شاي'},
+    {r:'Кофе',t:'كوفيه',a:'قهوة'},
+    {r:'Мясо',t:'مياسا',a:'لحم'},
+    {r:'Рыба',t:'ريبا',a:'سمك'},
+    {r:'Суп',t:'سوب',a:'حساء'},
+    {r:'Молоко',t:'مالاكو',a:'حليب'},
+    {r:'Яйцо',t:'يايتسو',a:'بيضة'},
+    {r:'Рис',t:'ريس',a:'أرز'},
+  ],
+  'الجسم': [
+    {r:'Голова',t:'غالوفا',a:'رأس'},
+    {r:'Глаз',t:'غلاز',a:'عين'},
+    {r:'Нос',t:'نوس',a:'أنف'},
+    {r:'Рот',t:'روت',a:'فم'},
+    {r:'Ухо',t:'أوخا',a:'أذن'},
+    {r:'Рука',t:'روكا',a:'يد'},
+    {r:'Нога',t:'ناغا',a:'قدم / رجل'},
+    {r:'Сердце',t:'سيردتسيه',a:'قلب'},
+  ],
+  'الألوان': [
+    {r:'Красный',t:'كراسني',a:'أحمر'},
+    {r:'Синий',t:'سيني',a:'أزرق'},
+    {r:'Зелёный',t:'زيليوني',a:'أخضر'},
+    {r:'Жёлтый',t:'جيولتي',a:'أصفر'},
+    {r:'Белый',t:'بيلي',a:'أبيض'},
+    {r:'Чёрный',t:'تشيورني',a:'أسود'},
+    {r:'Оранжевый',t:'أرانجيفي',a:'برتقالي'},
+    {r:'Фиолетовый',t:'فيوليتوفي',a:'بنفسجي'},
+  ],
+  'المكان': [
+    {r:'Дом',t:'دوم',a:'بيت / منزل'},
+    {r:'Школа',t:'شكولا',a:'مدرسة'},
+    {r:'Больница',t:'بالنيتسا',a:'مستشفى'},
+    {r:'Магазин',t:'ماغازين',a:'متجر / دكان'},
+    {r:'Улица',t:'أوليتسا',a:'شارع'},
+    {r:'Город',t:'غورود',a:'مدينة'},
+    {r:'Страна',t:'سترانا',a:'بلد / دولة'},
+    {r:'Аэропорт',t:'أيراپورت',a:'مطار'},
+  ],
+};
+
+const phrases = {
+  'التعريف بالنفس': [
+    {r:'Как вас зовут?',t:'كاك فاس زافوت؟',a:'ما اسمك؟'},
+    {r:'Меня зовут...',t:'مينيا زافوت...',a:'اسمي...'},
+    {r:'Откуда вы?',t:'أتكودا في؟',a:'من أين أنت؟'},
+    {r:'Я из Египта',t:'يا إيز إيغيبتا',a:'أنا من مصر'},
+    {r:'Сколько вам лет?',t:'سكولكا فام ليت؟',a:'كم عمرك؟'},
+    {r:'Мне двадцать лет',t:'منيه دفادتسات ليت',a:'عمري عشرون'},
+  ],
+  'في المطعم': [
+    {r:'Я хочу заказать',t:'يا خاتشو زاكازات',a:'أريد أن أطلب'},
+    {r:'Счёт, пожалуйста',t:'شيوت، باجالوستا',a:'الحساب من فضلك'},
+    {r:'Это вкусно!',t:'إيتا فكوسنا',a:'هذا لذيذ!'},
+    {r:'Я не ем мясо',t:'يا ني يم مياسا',a:'أنا لا آكل اللحم'},
+    {r:'Можно меню?',t:'موجنا مينيو؟',a:'هل يمكنني القائمة؟'},
+  ],
+  'في الشارع': [
+    {r:'Где...?',t:'غديه؟',a:'أين...؟'},
+    {r:'Как пройти к...?',t:'كاك برايتي ك؟',a:'كيف أذهب إلى...؟'},
+    {r:'Направо / Налево',t:'نابرافا / نالنفا',a:'يميناً / يساراً'},
+    {r:'Прямо',t:'برياما',a:'مستقيم'},
+    {r:'Остановитесь здесь',t:'أستانافيتيس زديس',a:'قف هنا'},
+    {r:'Помогите мне!',t:'باماغيتيه منيه',a:'ساعدوني!'},
+  ],
+  'المشاعر': [
+    {r:'Я счастлив/а',t:'يا شاستليف/ا',a:'أنا سعيد/ة'},
+    {r:'Я устал/а',t:'يا أوستال/ا',a:'أنا متعب/ة'},
+    {r:'Я не понимаю',t:'يا ني بانيمايو',a:'لا أفهم'},
+    {r:'Говорите медленнее',t:'غافاريتيه ميدلينيه',a:'تكلم ببطء'},
+    {r:'Я люблю тебя',t:'يا ليوبليو تيبيا',a:'أنا أحبك'},
+  ],
+};
+
+const numbers = [
+  {n:0,r:'ноль',t:'نول'},{n:1,r:'один',t:'أدين'},{n:2,r:'два',t:'دفا'},
+  {n:3,r:'три',t:'تري'},{n:4,r:'четыре',t:'تشيتيريه'},{n:5,r:'пять',t:'بيات'},
+  {n:6,r:'шесть',t:'شيست'},{n:7,r:'семь',t:'سيم'},{n:8,r:'восемь',t:'فوسيم'},
+  {n:9,r:'девять',t:'ديفيت'},{n:10,r:'десять',t:'ديسيت'},{n:11,r:'одиннадцать',t:'أدينادتسات'},
+  {n:12,r:'двенадцать',t:'دفينادتسات'},{n:13,r:'тринадцать',t:'تريناتسات'},{n:14,r:'четырнадцать',t:'تشيتيرناتسات'},
+  {n:15,r:'пятнадцать',t:'بياتناتسات'},{n:16,r:'шестнадцать',t:'شيسناتسات'},{n:17,r:'семнадцать',t:'سيمناتسات'},
+  {n:18,r:'восемнадцать',t:'فاسيمناتسات'},{n:19,r:'девятнадцать',t:'ديفيتناتسات'},{n:20,r:'двадцать',t:'دفادتسات'},
+  {n:30,r:'тридцать',t:'تريدتسات'},{n:40,r:'сорок',t:'سوروك'},{n:50,r:'пятьдесят',t:'بياتديسيات'},
+  {n:60,r:'шестьдесят',t:'شيسديسيات'},{n:70,r:'семьдесят',t:'سيمديسيات'},{n:80,r:'восемьдесят',t:'فوسيمديسيات'},
+  {n:90,r:'девяносто',t:'ديفيانوستا'},{n:100,r:'сто',t:'ستو'},{n:1000,r:'тысяча',t:'تيسياتشا'},
+  {n:'1M',r:'миллион',t:'ميليون'},{n:'1B',r:'миллиард',t:'ميلياررد'},
+];
+
+// ========== QUIZ DATA ==========
+let allQuizWords = [];
+Object.values(vocabulary).forEach(arr => arr.forEach(w => allQuizWords.push(w)));
+
+let score = 0, wrong = 0, total = 0;
+let currentQ = null;
+
+// ========== BUILD UI ==========
+
+function buildAlphabet() {
+  const grid = document.getElementById('alphabetGrid');
+  grid.innerHTML = alphabet.map((l,i) => `
+    <div class="letter-card" onclick="showLetter(${i})">
+      <div class="letter-cyrillic">${l.c}</div>
+      <div class="letter-latin">${l.l}</div>
+      <div class="letter-arabic">${l.ar}</div>
+    </div>
+  `).join('');
+}
+
+function showLetter(i) {
+  const l = alphabet[i];
+  document.getElementById('letterDetail').style.display = 'block';
+  document.getElementById('letterTitle').textContent = `${l.c} — ${l.ar}`;
+  document.getElementById('letterContent').innerHTML = `
+    <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">
+      <div style="font-size:4rem;color:var(--gold);font-family:'Amiri',serif;">${l.c} ${l.c.toLowerCase()}</div>
+      <div>
+        <div style="font-size:1rem;color:var(--light);margin-bottom:6px;">النطق: <strong style="color:var(--blue)">${l.l}</strong></div>
+        <div style="font-size:0.9rem;color:var(--muted);">يقابل: <strong style="color:var(--gold)">${l.ar}</strong></div>
+      </div>
+    </div>
+    <div class="tip-box"><h4>مثال</h4><p>${l.ex}</p></div>
+  `;
+  document.querySelectorAll('.letter-card').forEach((el,idx) => el.classList.toggle('selected', idx===i));
+}
+
+function buildVocab() {
+  const tabs = document.getElementById('vocabTabs');
+  const cats = Object.keys(vocabulary);
+  tabs.innerHTML = cats.map((c,i) => `
+    <button class="btn ${i===0?'':'btn-ghost'}" onclick="showVocabCat('${c}',this)" style="font-size:0.8rem;padding:8px 16px;">${c}</button>
+  `).join('');
+  showVocabCatByKey(cats[0]);
+}
+
+function showVocabCat(cat, btn) {
+  document.querySelectorAll('#vocabTabs button').forEach(b => {
+    b.classList.remove('btn'); b.classList.add('btn-ghost');
+    b.style.cssText = 'font-size:0.8rem;padding:8px 16px;';
+  });
+  btn.classList.add('btn'); btn.classList.remove('btn-ghost');
+  showVocabCatByKey(cat);
+}
+
+function showVocabCatByKey(cat) {
+  const list = document.getElementById('wordList');
+  list.innerHTML = vocabulary[cat].map(w => `
+    <div class="word-item">
+      <span class="word-russian">${w.r}</span>
+      <span class="word-transliteration">${w.t}</span>
+      <span class="word-arabic">${w.a}</span>
+      <button class="word-audio" onclick="speakRussian('${w.r}')">🔊</button>
+    </div>
+  `).join('');
+}
+
+function buildPhrases() {
+  const cont = document.getElementById('phrasesContent');
+  cont.innerHTML = Object.entries(phrases).map(([cat, list]) => `
+    <div class="phrase-category">
+      <div class="cat-title">${cat}</div>
+      ${list.map(p => `
+        <div class="phrase-item" onclick="speakRussian('${p.r}')">
+          <div class="phrase-text">
+            <div class="phrase-russian">${p.r}</div>
+            <div class="phrase-transliteration">${p.t}</div>
+          </div>
+          <div class="phrase-meaning">${p.a}</div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function buildNumbers() {
+  const grid = document.getElementById('numbersGrid');
+  grid.innerHTML = numbers.map(n => `
+    <div class="number-card" onclick="speakRussian('${n.r}')">
+      <div class="num-arabic">${n.n}</div>
+      <div class="num-russian">${n.r}</div>
+      <div class="num-transliteration">${n.t}</div>
+    </div>
+  `).join('');
+}
+
+// ========== QUIZ ==========
+function nextQuestion() {
+  const word = allQuizWords[Math.floor(Math.random() * allQuizWords.length)];
+  currentQ = word;
+  document.getElementById('quizWord').textContent = word.r;
+  document.getElementById('quizHint').textContent = `النطق: ${word.t}`;
+
+  // Build options: 1 correct + 3 wrong
+  let options = [word.a];
+  while (options.length < 4) {
+    const rnd = allQuizWords[Math.floor(Math.random() * allQuizWords.length)].a;
+    if (!options.includes(rnd)) options.push(rnd);
+  }
+  options = options.sort(() => Math.random() - 0.5);
+
+  const container = document.getElementById('quizOptions');
+  container.innerHTML = options.map(opt => `
+    <button class="quiz-option" onclick="checkAnswer('${opt.replace(/'/g,"\\'")}', this)">${opt}</button>
+  `).join('');
+}
+
+function checkAnswer(chosen, btn) {
+  if (!currentQ) return;
+  total++;
+  const correct = chosen === currentQ.a;
+  if (correct) { score++; btn.classList.add('correct'); }
+  else {
+    wrong++;
+    btn.classList.add('wrong');
+    document.querySelectorAll('.quiz-option').forEach(b => {
+      if (b.textContent === currentQ.a) b.classList.add('correct');
+    });
+  }
+  document.querySelectorAll('.quiz-option').forEach(b => b.onclick = null);
+  document.getElementById('scoreNum').textContent = score;
+  document.getElementById('wrongNum').textContent = wrong;
+  document.getElementById('totalNum').textContent = total;
+}
+
+function resetQuiz() {
+  score = 0; wrong = 0; total = 0;
+  document.getElementById('scoreNum').textContent = '0';
+  document.getElementById('wrongNum').textContent = '0';
+  document.getElementById('totalNum').textContent = '0';
+  nextQuestion();
+}
+
+// ========== SPEECH ==========
+function speakRussian(text) {
+  if (!window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ru-RU'; u.rate = 0.8;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+
+// ========== NAVIGATION ==========
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btns = document.querySelectorAll('nav button');
+  const map = ['home','alphabet','vocabulary','phrases','numbers','grammar','quiz'];
+  const idx = map.indexOf(id);
+  if (idx >= 0) btns[idx].classList.add('active');
+}
+
+// ========== INIT ==========
+buildAlphabet();
+buildVocab();
+buildPhrases();
+buildNumbers();
+nextQuestion();
+</script>
+
+<div id="installBanner">
+  <div class="banner-text">
+    <div class="banner-title">📱 ثبّت التطبيق على هاتفك</div>
+    <div class="banner-sub">يعمل بدون إنترنت — مثل أي تطبيق عادي</div>
+  </div>
+  <button class="banner-btn" onclick="installApp()">تثبيت مجاناً</button>
+  <button class="banner-close" onclick="this.parentElement.style.display='none'">✕</button>
+</div>
+
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(r => console.log('SW registered'))
+      .catch(e => console.log('SW error:', e));
+  });
+}
+
+// Install prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const banner = document.getElementById('installBanner');
+  if (banner) banner.style.display = 'flex';
+});
+
+function installApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      deferredPrompt = null;
+      const banner = document.getElementById('installBanner');
+      if (banner) banner.style.display = 'none';
+    });
+  }
+}
+
+window.addEventListener('appinstalled', () => {
+  const banner = document.getElementById('installBanner');
+  if (banner) banner.style.display = 'none';
+});
+</script>
+</body>
+</html>
